@@ -1,0 +1,56 @@
+{
+  "bookSourceName": "站点名(yourname)",
+  "bookSourceUrl": "https://www.example.com",
+  "bookSourceGroup": "小说",
+  "bookSourceType": 0,
+  "bookUrlPattern": "https://www\\.example\\.com/book/\\d+",
+  "enabled": true,
+  "enabledExplore": true,
+  "enabledCookieJar": true,
+  "concurrentRate": "1000",
+  "header": "{\"User-Agent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36\",\"Referer\":\"https://www.example.com/\"}",
+  "searchUrl": "https://www.example.com/search?q={{key}}&page={{page}}",
+  "exploreUrl": "[{\"title\":\"玄幻\",\"url\":\"https://www.example.com/list/xh?page={{page}}\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.5}}]",
+  "ruleSearch": {
+    "bookList": ".result-list li",
+    "name": ".book-name@text||h3@text",
+    "author": ".author@text||span.au@text",
+    "bookUrl": "tag.a.0@href",
+    "coverUrl": "@CSS:.cover > img@src",
+    "kind": ".cat@text&&.status@text",
+    "lastChapter": ".latest@text",
+    "intro": ".intro@text",
+    "checkKeyWord": "小说"
+  },
+  "ruleExplore": {
+    "bookList": ".list li",
+    "name": "tag.a.1@text",
+    "author": ".author@text",
+    "bookUrl": "tag.a.0@href",
+    "coverUrl": "@CSS:.cover > img@src",
+    "kind": ".cat@text",
+    "lastChapter": ".latest@text"
+  },
+  "ruleBookInfo": {
+    "init": "@js:java.put('bid', (''+result).match(/bookid=(\\d+)/)[1]);",
+    "name": "h1@text",
+    "author": ".author@text",
+    "intro": "#intro@html",
+    "coverUrl": "@CSS:.book-cover > img@src",
+    "kind": ".tag@text",
+    "lastChapter": ".latest@text",
+    "tocUrl": "/book/{{@get:{bid}}}/catalog"
+  },
+  "ruleToc": {
+    "chapterList": "#list dd a",
+    "chapterName": "text",
+    "chapterUrl": "@href",
+    "nextTocUrl": "option@value||a.next@href"
+  },
+  "ruleContent": {
+    "content": "#content@html",
+    "nextContentUrl": "a.next@href",
+    "replaceRegex": "##\\s*(本章未完|请收藏|最新网址|记住本站).*?$"
+  },
+  "bookSourceComment": "【来源】\n自建\n\n【站点】\n示例站（www.example.com），小说，无需登录\n\n【特点】\n- HTML 站，默认简写\n\n【已知问题】\n- 无\n\n【更新记录】\n- 2026-11-21 v1.0 首版\n\n【免责声明】\n小说内容版权归原站与原作者所有，请支持正版"
+}

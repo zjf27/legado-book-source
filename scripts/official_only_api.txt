@@ -1,0 +1,11 @@
+cacheContent
+getBatchContext
+getSourceNavigationContext
+lock
+openVideoPlayer
+refreshBookInfo
+refreshBookToc
+refreshContent
+showBrowser
+singleFlight
+tick

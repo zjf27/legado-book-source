@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+_lint*/
+.lint*/
+v5*/
+deliver/
+*.log
+.DS_Store
+Thumbs.db

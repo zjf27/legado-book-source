@@ -1,0 +1,36 @@
+[
+ {
+  "bookSourceUrl": "https://api.example.com",
+  "bookSourceName": "配方1最小验证",
+  "bookSourceType": 0,
+  "bookSourceGroup": "自建",
+  "enabled": true,
+  "searchUrl": "https://api.example.com/search?kw={{key}}&page={{page}}",
+  "header": "{\"User-Agent\": \"Mozilla/5.0\"}",
+  "ruleSearch": {
+   "bookList": "@Json:$.data.list[*]",
+   "name": "@Json:$.name",
+   "author": "@Json:$.author",
+   "bookUrl": "/book/@Json:$.id",
+   "coverUrl": "@Json:$.cover",
+   "intro": "@Json:$.intro",
+   "kind": "@Json:$.category",
+   "lastChapter": "@Json:$.lastChapter"
+  },
+  "ruleBookInfo": {
+   "name": "@Json:$.data.name",
+   "author": "@Json:$.data.author",
+   "intro": "@Json:$.data.intro",
+   "coverUrl": "@Json:$.data.cover",
+   "tocUrl": "/api/toc?id=@Json:$.data.id"
+  },
+  "ruleToc": {
+   "chapterList": "@Json:$.data.chapters[*]",
+   "chapterName": "@Json:$.title",
+   "chapterUrl": "/read/@Json:$.id"
+  },
+  "ruleContent": {
+   "content": "@Json:$.data.content##<br\\s*/?>##\\n"
+  }
+ }
+]

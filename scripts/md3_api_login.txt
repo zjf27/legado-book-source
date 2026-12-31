@@ -1,0 +1,12 @@
+clearTtsCache
+copyText
+open
+reLoginView
+reUiView
+refreshBookInfo
+refreshBookToc
+refreshContent
+refreshExplore
+showBrowser
+upLoginData
+upUiData
